@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { use, useState } from "react";
 import { FormContainer } from "./components/FormContainer";
 
 const INITIAL_INFO = {
@@ -12,23 +12,42 @@ const INITIAL_INFO = {
   city: "",
   goal: "",
 };
-
+const validate = (step, personalInfo) => {
+  const errors = {};
+  if (step === 1) {
+    if (!personalInfo.firstName.trim()) errors.firstName = "Нэрээ зөв оруулнуу";
+    if (!personalInfo.lastName.trim()) errors.lastName = "Нэрээ зөв оруулнуу";
+    if (!personalInfo.email.includes("@"))
+      errors.email = "email-ээ зөв оруулнуу";
+    if (!/^[0-9]{8}$/.test(personalInfo.phone?.trim() || ""))
+      errors.phone = "Утасны дугаараа зөв оруулна уу";
+  }
+  if (step === 2) {
+    if (Number(personalInfo.age) > 0) errors.age = "Насаа зөв оруулнуу";
+    if (!personalInfo.city.trim()) errors.city = "Улсаа зөв оруулнуу";
+    if (!personalInfo.goal) errors.goal = "Зорилгоо сонгонуу";
+  }
+  return errors;
+};
 export default function Register() {
   const [personalInfo, setPersonalInfo] = useState(INITIAL_INFO);
   const [step, setStep] = useState(1);
   const [isFinished, setIsFinished] = useState(false);
-
+  const [errors, setErrors] = useState({});
   const handleOnChange = (event) => {
     const { value, name } = event.target;
-
     setPersonalInfo((prev) => ({
       ...prev,
       [name]: value,
     }));
+    setErrors({ ...errors, [name]: "" });
   };
 
   const handleSubmit = (event) => {
     event.preventDefault();
+    const newErrors = validate(step, personalInfo);
+    setErrors(newErrors);
+    if (Object.keys(newErrors).length > 0) return;
 
     if (step === 3) {
       setIsFinished(true);
@@ -58,6 +77,7 @@ export default function Register() {
               step={step}
               handleOnChange={handleOnChange}
               personalInfo={personalInfo}
+              errors={errors}
             />
           ) : (
             <div className="text-center py-10">

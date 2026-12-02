@@ -1,4 +1,4 @@
-export const SecondStepCard = ({ handleOnChange }) => {
+export const SecondStepCard = ({ handleOnChange, errors }) => {
   return (
     <div className="w-full max-w-[550px] mx-auto bg-white rounded-2xl p-8 shadow-sm">
       <div className="mb-6">
@@ -21,6 +21,7 @@ export const SecondStepCard = ({ handleOnChange }) => {
             onChange={handleOnChange}
             className="w-full border border-slate-200 rounded-xl p-3 outline-none focus:border-emerald-500"
           />
+          {errors.age && <span className="text-red-400">{errors.age}</span>}
         </div>
 
         <div>
@@ -35,6 +36,7 @@ export const SecondStepCard = ({ handleOnChange }) => {
             onChange={handleOnChange}
             className="w-full border border-slate-200 rounded-xl p-3 outline-none focus:border-emerald-500"
           />
+          {errors.city && <span className="text-red-400">{errors.city}</span>}
         </div>
       </div>
       <div>
@@ -51,6 +53,7 @@ export const SecondStepCard = ({ handleOnChange }) => {
               onChange={handleOnChange}
               className="accent-emerald-500"
             />
+            {errors.goal && <span className="text-red-400">{errors.goal}</span>}
             <span className="text-sm text-slate-700">💼 Программист болох</span>
           </label>
 
@@ -62,6 +65,7 @@ export const SecondStepCard = ({ handleOnChange }) => {
               onChange={handleOnChange}
               className="accent-emerald-500"
             />
+            {errors.goal && <span className="text-red-400">{errors.goal}</span>}
             <span className="text-sm text-slate-700">
               🚀 Өөрийн бизнес эхлүүлэх
             </span>
@@ -75,6 +79,7 @@ export const SecondStepCard = ({ handleOnChange }) => {
               onChange={handleOnChange}
               className="accent-emerald-500"
             />
+            {errors.goal && <span className="text-red-400">{errors.goal}</span>}
             <span className="text-sm text-slate-700">🎮 Сонирхлоороо</span>
           </label>
         </div>

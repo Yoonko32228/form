@@ -10,10 +10,26 @@ const INITIAL_INFO = {
   phone: "",
   people: "",
 };
+const validate = (step, personalInfo) => {
+  const errors = {};
+  if (step === 1) {
+    if (!personalInfo.tourId.trim()) errors.tourId = "Аялалаа сонгонуу";
+    if (!personalInfo.date) errors.date = "Өдрөө сонгонуу";
+  }
+  if (step === 2) {
+    if (!personalInfo.fullName.trim()) errors.fullName = "Нэрээ зөв оруулнуу";
+    if (!/^[0-9]{8}$/.test(personalInfo.phone?.trim() || ""))
+      errors.phone = "Утасны дугаараа зөв оруулна уу";
+    if (!personalInfo.people || Number(personalInfo.people) <= 0)
+      errors.people = "Хүний тоогоо зөв оруулна уу";
+  }
+  return errors;
+};
 
 export default function Register() {
   const [personalInfo, setPersonalInfo] = useState(INITIAL_INFO);
   const [step, setStep] = useState(1);
+  const [errors, setErrors] = useState({});
   const [isFinished, setIsFinished] = useState(false);
   const [lastName, firstName] = personalInfo.fullName.split(" ");
   const handleOnChange = (event) => {
@@ -22,10 +38,14 @@ export default function Register() {
       ...personalInfo,
       [name]: value,
     });
+    setErrors({ ...errors, [name]: "" });
   };
 
   const handleSubmit = (event) => {
     event.preventDefault();
+    const newErros = validate(step, personalInfo);
+    setErrors(newErros);
+    if (Object.keys(newErros).length > 0) return;
 
     if (step === 3) {
       setIsFinished(true);
@@ -54,6 +74,7 @@ export default function Register() {
         <form onSubmit={handleSubmit}>
           {!isFinished ? (
             <FormContainer
+              errors={errors}
               step={step}
               handleOnChange={handleOnChange}
               personalInfo={personalInfo}

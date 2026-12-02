@@ -1,6 +1,6 @@
 import { TOURS } from "./tours";
 
-export const SecondStepCard = ({ handleOnChange }) => {
+export const SecondStepCard = ({ handleOnChange, errors }) => {
   return (
     <div className="w-full max-w-[550px] mx-auto bg-white rounded-2xl p-8 shadow-sm">
       <div className="mb-6">
@@ -41,6 +41,9 @@ export const SecondStepCard = ({ handleOnChange }) => {
               </label>
             );
           })}
+          {errors.tourId && (
+            <span className="text-red-400">{errors.tourId}</span>
+          )}
         </div>
       </div>
       <div>
@@ -50,6 +53,7 @@ export const SecondStepCard = ({ handleOnChange }) => {
           onChange={handleOnChange}
           className="w-full h-10 mt-5 border border-slate-200 rounded-xl p-4 cursor-pointer hover:border-blue-500"
         />
+        {errors.date && <span className="text-red-400">{errors.date}</span>}
       </div>
     </div>
   );
