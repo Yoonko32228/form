@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { FormContainer } from "./components/FormContainer";
 import { TOURS } from "./components/tours";
+import Link from "next/link";
 const INITIAL_INFO = {
   tourId: "",
   date: "",
@@ -61,6 +62,7 @@ export default function Register() {
   return (
     <main className="min-h-screen bg-[#f1f5f9] py-10 px-4 text-black">
       <div className="max-w-[1000px] mx-auto flex flex-col gap-3 mb-8">
+        <Link href="./">🏠 Home</Link>
         <h1 className="text-4xl font-bold text-slate-800">
           ✈️ Pinetour захиалга
         </h1>
