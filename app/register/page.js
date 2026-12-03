@@ -19,11 +19,11 @@ const validate = (step, personalInfo) => {
     if (!personalInfo.lastName.trim()) errors.lastName = "Нэрээ зөв оруулнуу";
     if (!personalInfo.email.includes("@"))
       errors.email = "email-ээ зөв оруулнуу";
-    if (!/^[0-9]{8}$/.test(personalInfo.phone?.trim() || ""))
+    if (!/^[0-9]{8}$/.test(personalInfo.phone.trim() || ""))
       errors.phone = "Утасны дугаараа зөв оруулна уу";
   }
   if (step === 2) {
-    if (Number(personalInfo.age) > 0) errors.age = "Насаа зөв оруулнуу";
+    if (Number(personalInfo.age) <= 0) errors.age = "Насаа зөв оруулнуу";
     if (!personalInfo.city.trim()) errors.city = "Улсаа зөв оруулнуу";
     if (!personalInfo.goal) errors.goal = "Зорилгоо сонгонуу";
   }
